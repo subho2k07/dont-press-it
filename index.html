@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DON'T PRESS IT! | CHAOS MODE</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <main class="game-container">
+
+        <div class="top-label">⚠ CLASSIFIED EXPERIMENT ⚠</div>
+
+        <h1>DON'T PRESS IT!</h1>
+        <p class="subtitle">THE CHAOS UPDATE // VERSION 2.0</p>
+
+        <section class="warning-box">
+            <div class="warning-icon">🚨</div>
+            <h2 id="message">The button is watching you.</h2>
+            <p id="subMessage">Can you resist your curiosity?</p>
+        </section>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span>SCORE</span>
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>TIME LEFT</span>
+                <strong id="timer">45</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>LEVEL</span>
+                <strong id="level">1</strong>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-info">
+                <span>CHAOS LEVEL</span>
+                <span id="chaosText">0%</span>
+            </div>
+            <div class="progress-track">
+                <div id="chaosBar"></div>
+            </div>
+        </div>
+
+        <div id="gameArena">
+            <button id="dangerBtn" disabled>
+                ☠ DON'T PRESS ME!
+            </button>
+            <div id="decoyContainer"></div>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn">▶ START GAME</button>
+            <button id="restartBtn">↻ RESTART</button>
+        </div>
+
+        <div class="status-box">
+            <span id="status">SYSTEM STATUS: WAITING</span>
+        </div>
+
+        <section class="leaderboard">
+            <h3>🏆 PERSONAL BEST</h3>
+            <p id="bestScore">Best score: 0</p>
+        </section>
+
+        <footer>
+            <p>YOUR CURIOSITY IS YOUR BIGGEST ENEMY.</p>
+            <span>DON'T PRESS IT! © 2026</span>
+        </footer>
+
+    </main>
+
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <h2 id="popupTitle">GAME OVER</h2>
+            <p id="popupMessage"></p>
+            <button id="playAgainBtn">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

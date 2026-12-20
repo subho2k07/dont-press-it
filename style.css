@@ -1,0 +1,350 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 0%, #30122c, transparent 50%),
+        #080817;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 12px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 720px;
+    padding: 35px;
+    text-align: center;
+    background: rgba(22, 22, 42, 0.96);
+    border: 1px solid rgba(255, 50, 80, 0.5);
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255, 20, 60, 0.15);
+}
+
+.top-label {
+    display: inline-block;
+    padding: 8px 18px;
+    color: #ff7189;
+    border: 1px solid #ff354f;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(27px, 5vw, 43px);
+    color: #ff354f;
+    text-shadow: 0 0 20px #ff1744;
+}
+
+.subtitle {
+    color: #9999b0;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin: 12px 0 28px;
+}
+
+.warning-box {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid #34344d;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+}
+
+.warning-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.warning-box h2 {
+    color: #ffd166;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.warning-box p {
+    color: #aaaac0;
+    font-size: 12px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    flex: 1;
+    background: #202039;
+    border: 1px solid #41415d;
+    border-radius: 12px;
+    padding: 15px 8px;
+}
+
+.stat-card span {
+    display: block;
+    color: #9999b0;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.stat-card strong {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    color: #ff526d;
+    font-size: 26px;
+    margin-top: 8px;
+}
+
+.progress-container {
+    margin: 25px 0;
+    text-align: left;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #b5b5cb;
+    margin-bottom: 9px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    background: #303047;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#chaosBar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #00d68f, #ffcc00, #ff1744);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#gameArena {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    background: #101020;
+    border: 1px dashed #555575;
+    border-radius: 18px;
+    margin: 25px 0;
+    overflow: hidden;
+}
+
+#dangerBtn, .decoy {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 16px 23px;
+    border-radius: 12px;
+    border: 2px solid #ff7189;
+    background: linear-gradient(135deg, #ff1744, #a00020);
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 0 20px #ff1744;
+    transition: top 0.25s, left 0.25s;
+    z-index: 2;
+}
+
+#dangerBtn:not(:disabled) {
+    animation: pulse 1.4s infinite;
+}
+
+#dangerBtn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.decoy {
+    background: #29294b;
+    border-color: #8888bb;
+    box-shadow: 0 0 12px #7777bb;
+    font-size: 10px;
+    z-index: 1;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.controls button, #playAgainBtn {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#startBtn, #playAgainBtn {
+    background: linear-gradient(135deg, #00d68f, #008f65);
+    color: white;
+}
+
+#startBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#restartBtn {
+    background: transparent;
+    color: #ff7189;
+    border: 1px solid #ff354f;
+}
+
+.controls button:hover:not(:disabled),
+#playAgainBtn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
+
+.status-box {
+    margin: 22px 0;
+    color: #00d68f;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.leaderboard {
+    background: #202039;
+    border: 1px solid #41415d;
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.leaderboard h3 {
+    color: #ffd166;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.leaderboard p {
+    color: #b5b5cb;
+    font-size: 12px;
+}
+
+footer {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #34344d;
+}
+
+footer p {
+    color: #77778f;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    display: block;
+    color: #51516b;
+    font-size: 9px;
+    margin-top: 8px;
+}
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.popup.show {
+    display: flex;
+}
+
+.popup-content {
+    background: #202039;
+    border: 1px solid #ff354f;
+    border-radius: 20px;
+    padding: 35px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(255,20,60,0.3);
+}
+
+.popup-content h2 {
+    color: #ff526d;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 15px;
+}
+
+.popup-content p {
+    color: #ccccdd;
+    margin-bottom: 22px;
+}
+
+.shake {
+    animation: shake 0.3s;
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 35px #ff1744;
+    }
+}
+
+@keyframes shake {
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+@media(max-width: 500px) {
+    .game-container {
+        padding: 25px 15px;
+    }
+
+    .stats {
+        gap: 6px;
+    }
+
+    .stat-card strong {
+        font-size: 20px;
+    }
+
+    #gameArena {
+        height: 210px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
